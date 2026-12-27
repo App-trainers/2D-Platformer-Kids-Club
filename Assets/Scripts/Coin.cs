@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Put this on every coin. The coin needs a Collider2D with "Is Trigger" checked.
-// When the Player (tag "Player") touches it, it adds 1 coin, plays a sound and disappears.
+// When the Player (tag "Player") touches it, it plays a sound and flies to the coins text on the UI.
 public class Coin : MonoBehaviour
 {
     public int value = 1;
@@ -18,7 +18,7 @@ public class Coin : MonoBehaviour
 
         collected = true;
         if (CoinManager.Instance != null)
-            CoinManager.Instance.AddCoins(value);
+            CoinManager.Instance.AddCoins(value, GetComponent<SpriteRenderer>());
 
         // Play at the camera so the sound is full volume (the coin itself is destroyed right away).
         if (collectSound != null)
